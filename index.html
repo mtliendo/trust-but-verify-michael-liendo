@@ -960,7 +960,7 @@
               <span>hil-agents</span><span class="bc-sep">/</span
               ><span class="bc-cur">01-intro</span>
             </div>
-            <div class="slide-n">10 min · <span>01 / 10</span></div>
+            <div class="slide-n">10 min · <span>01 / 12</span></div>
           </header>
 
           <div
@@ -989,19 +989,47 @@
           </div>
 
           <div
-            style="position: absolute; right: 80px; bottom: 120px; display: flex; align-items: center; gap: 24px;"
+            style="
+              position: absolute;
+              right: 80px;
+              bottom: 80px;
+              display: flex;
+              align-items: center;
+              gap: 36px;
+            "
             class="reveal"
           >
             <img
               src="me.jpg"
               alt="Focus Otter"
-              style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--teal); flex-shrink: 0;"
+              style="
+                width: 160px;
+                height: 160px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 3px solid var(--teal);
+                flex-shrink: 0;
+              "
             />
             <div class="spk">
-              <div class="spk-name">Focus Otter</div>
-              <div class="spk-role">Staff Developer Advocate</div>
-              <div class="spk-co">Auth0</div>
-              <div style="font-family: var(--mono); font-size: 12px; color: var(--mid); margin-top: 6px; letter-spacing: 0.08em;">@focusotter</div>
+              <div class="spk-name" style="font-size: 30px">Focus Otter</div>
+              <div class="spk-role" style="font-size: 18px; margin-top: 8px">
+                Staff Developer Advocate
+              </div>
+              <div class="spk-co" style="font-size: 16px; margin-top: 6px">
+                Auth0
+              </div>
+              <div
+                style="
+                  font-family: var(--mono);
+                  font-size: 16px;
+                  color: var(--mid);
+                  margin-top: 8px;
+                  letter-spacing: 0.08em;
+                "
+              >
+                @focusotter
+              </div>
             </div>
           </div>
 
@@ -1036,7 +1064,7 @@
               <span>hil-agents</span><span class="bc-sep">/</span
               ><span class="bc-cur">02-context</span>
             </div>
-            <div class="slide-n">10 min · <span>02 / 10</span></div>
+            <div class="slide-n">10 min · <span>02 / 12</span></div>
           </header>
           <div
             class="shell"
@@ -1092,7 +1120,7 @@
               <span>hil-agents</span><span class="bc-sep">/</span
               ><span class="bc-cur">03-interrupt</span>
             </div>
-            <div class="slide-n">Pattern 01 · <span>03 / 10</span></div>
+            <div class="slide-n">Pattern 01 · <span>03 / 12</span></div>
           </header>
           <div class="split">
             <div class="sp-l">
@@ -1128,26 +1156,47 @@
               >
                 How it looks in code
               </div>
-              <div class="code reveal" style="font-size: 17px; line-height: 1.65">
-<span class="ck">const</span> result = <span class="cf">streamText</span>({
-  model: <span class="cf">anthropic</span>(<span class="cs">'claude-sonnet-4-6'</span>),
-  stopWhen: <span class="cf">stepCountIs</span>(<span class="cs">8</span>),
-  system: <span class="cs">`Ask ONE question at a time.
-  Always confirm before taking action.`</span>,
-  messages: <span class="ck">await</span> <span class="cf">convertToModelMessages</span>(messages),
-  tools: {
-    addToCalendar: <span class="cf">tool</span>({
-      description: <span class="cs">'Only call if user explicitly says yes'</span>,
-      inputSchema: z.<span class="cf">object</span>({ flightId: z.<span class="cf">string</span>() }),
-      execute: <span class="ck">async</span> ({ flightId }) =>
-        <span class="cf">createCalendarEvent</span>(flightId),
-    }),
-  },
-})
+              <div
+                class="code reveal"
+                style="font-size: 17px; line-height: 1.65"
+              >
+                <span class="ck">const</span> result =
+                <span class="cf">streamText</span>({ model:
+                <span class="cf">anthropic</span>(<span class="cs"
+                  >'claude-sonnet-4-6'</span
+                >),
+                <span
+                  style="
+                    background: rgba(0, 200, 176, 0.15);
+                    display: block;
+                    margin: 0 -36px;
+                    padding: 0 36px;
+                  "
+                >
+                  stopWhen: <span class="cf">stepCountIs</span>(<span class="cs"
+                    >8</span
+                  >),</span
+                >
+                system:
+                <span class="cs"
+                  >`Ask ONE question at a time. Always confirm before taking
+                  action.`</span
+                >, messages: <span class="ck">await</span>
+                <span class="cf">convertToModelMessages</span>(messages), tools:
+                { addToCalendar: <span class="cf">tool</span>({ description:
+                <span class="cs">'Only call if user explicitly says yes'</span>,
+                inputSchema: z.<span class="cf">object</span>({ flightId:
+                z.<span class="cf">string</span>() }), execute:
+                <span class="ck">async</span> ({ flightId }) =>
+                <span class="cf">createCalendarEvent</span>(flightId), }), }, })
 
-<span class="ck">return</span> result.<span class="cf">toUIMessageStreamResponse</span>()</div>
+                <span class="ck">return</span> result.<span class="cf"
+                  >toUIMessageStreamResponse</span
+                >()
+              </div>
               <p class="bd reveal" style="font-size: 21px; margin-top: 22px">
-                That's it. <strong>System prompt + one tool.</strong> The agent handles the rest.
+                That's it. <strong>System prompt + one tool.</strong> The agent
+                handles the rest.
               </p>
             </div>
           </div>
@@ -1173,7 +1222,7 @@
               <span>hil-agents</span><span class="bc-sep">/</span
               ><span class="bc-cur">04-token-vault</span>
             </div>
-            <div class="slide-n">Pattern 02 · <span>04 / 10</span></div>
+            <div class="slide-n">Pattern 02 · <span>04 / 12</span></div>
           </header>
           <div class="split">
             <div class="sp-l">
@@ -1209,14 +1258,25 @@
               >
                 The pattern in action
               </div>
-              <div class="code reveal" style="font-size: 17px; line-height: 1.65">
-<span class="cc">// Auth0 Token Vault — one line to get the token</span>
-<span class="ck">const</span> { token } = <span class="ck">await</span> auth0.<span class="cf">getAccessTokenForConnection</span>({
-  connection: <span class="cs">'google-oauth2'</span>,
-})
+              <div
+                class="code reveal"
+                style="font-size: 17px; line-height: 1.65"
+              >
+                <span class="cc"
+                  >// Auth0 Token Vault — one line to get the token</span
+                >
+                <span class="ck">const</span> { token } =
+                <span class="ck">await</span> auth0.<span class="cf"
+                  >getAccessTokenForConnection</span
+                >({ connection: <span class="cs">'google-oauth2'</span>, })
 
-<span class="cc">// Now the agent can call Google Calendar directly</span>
-<span class="ck">await</span> <span class="cf">addToCalendar</span>(flightDetails, token); <span class="ct">// ✓</span></div>
+                <span class="cc"
+                  >// Now the agent can call Google Calendar directly</span
+                >
+                <span class="ck">await</span>
+                <span class="cf">addToCalendar</span>(flightDetails, token);
+                <span class="ct">// ✓</span>
+              </div>
               <div
                 class="reveal"
                 style="
@@ -1232,8 +1292,9 @@
                 "
               >
                 Auth0 stores the OAuth token securely.<br />
-                Your agent never sees credentials —<br />
-                just calls <strong>getAccessTokenForConnection</strong> and goes.
+                Your agent receives a scoped, short-lived token —<br />
+                just calls <strong>getAccessTokenForConnection</strong> and
+                goes.
               </div>
               <p class="bd reveal" style="font-size: 21px; margin-top: 18px">
                 Connect <strong>once</strong>. Agent retries.
@@ -1263,7 +1324,7 @@
               <span>hil-agents</span><span class="bc-sep">/</span
               ><span class="bc-cur">05-demo</span>
             </div>
-            <div class="slide-n">Live Demo · <span>05 / 10</span></div>
+            <div class="slide-n">Live Demo · <span>05 / 12</span></div>
           </header>
           <div
             class="shell"
@@ -1312,7 +1373,7 @@
               <span>hil-agents</span><span class="bc-sep">/</span
               ><span class="bc-cur">06-recap</span>
             </div>
-            <div class="slide-n">Recap · <span>06 / 10</span></div>
+            <div class="slide-n">Recap · <span>06 / 12</span></div>
           </header>
           <div class="recap-grid">
             <div class="rcard reveal">
@@ -1363,7 +1424,7 @@
               <span>hil-agents</span><span class="bc-sep">/</span
               ><span class="bc-cur">07-ciba</span>
             </div>
-            <div class="slide-n">Pattern 03 · <span>07 / 10</span></div>
+            <div class="slide-n">Pattern 03 · <span>07 / 12</span></div>
           </header>
           <div class="split">
             <div class="sp-l">
@@ -1461,7 +1522,50 @@
         </section>
 
         <!-- ================================================================
-     SLIDE 08 · STRIPE
+     SLIDE 08 · CIBA DIAGRAM
+     ================================================================ -->
+        <section class="slide">
+          <div class="atmo"></div>
+          <nav class="sidebar">
+            <div class="s-rule"></div>
+            <div class="dots">
+              <div class="dot"></div>
+              <div class="dot"></div>
+              <div class="dot on"></div>
+              <div class="dot"></div>
+            </div>
+            <div class="s-label">CascadiaJS 2026</div>
+          </nav>
+          <header class="top-bar">
+            <div class="bc">
+              <span>hil-agents</span><span class="bc-sep">/</span
+              ><span class="bc-cur">08-ciba-diagram</span>
+            </div>
+            <div class="slide-n">Pattern 03 · <span>08 / 12</span></div>
+          </header>
+          <div
+            style="
+              position: absolute;
+              left: calc(var(--sw) + 80px);
+              top: calc(var(--th) + 56px);
+              right: 80px;
+              bottom: 56px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <img
+              src="ciba.png"
+              alt="CIBA flow diagram"
+              class="reveal"
+              style="max-width: 100%; max-height: 100%; object-fit: contain"
+            />
+          </div>
+        </section>
+
+        <!-- ================================================================
+     SLIDE 09 · STRIPE
      ================================================================ -->
         <section class="slide">
           <div class="atmo"></div>
@@ -1478,9 +1582,9 @@
           <header class="top-bar">
             <div class="bc">
               <span>hil-agents</span><span class="bc-sep">/</span
-              ><span class="bc-cur">08-stripe</span>
+              ><span class="bc-cur">09-stripe</span>
             </div>
-            <div class="slide-n">Where It's Heading · <span>08 / 10</span></div>
+            <div class="slide-n">Where It's Heading · <span>09 / 12</span></div>
           </header>
           <div class="split">
             <div class="sp-l">
@@ -1527,13 +1631,22 @@
                   margin-bottom: 20px;
                 "
               >
-                Stripe Link Agents
+                Stripe Link CLI
               </div>
-              <div class="ph reveal">
-                <div class="ph-lbl">Add screenshots here</div>
-                <div class="ph-lbl" style="opacity: 0.35; font-size: 10px">
-                  Stripe agent auth flow · device approval UI
-                </div>
+              <div
+                class="code reveal"
+                style="font-size: 16px; line-height: 1.75"
+              >
+                <span class="cf">link-cli</span> spend-request create \
+                payment-method-id <span class="cs">csmrpd_12345</span> \
+                merchant-name <span class="cs">"Powdur"</span> \ merchant-url
+                <span class="cs">"https://powdur.com"</span> \ amount
+                <span class="cs">3500</span> \ context
+                <span class="cs"
+                  >"Purchasing the Powdur Glow Renewal Vitamin C Serum as a gift
+                  for $35."</span
+                >
+                \ request-approval
               </div>
               <p class="bd reveal" style="font-size: 21px; margin-top: 24px">
                 Proof that HIL authorization is
@@ -1544,7 +1657,69 @@
         </section>
 
         <!-- ================================================================
-     SLIDE 09 · FRAMEWORK
+     SLIDE 10 · STRIPE DEVICE UI
+     ================================================================ -->
+        <section class="slide">
+          <div class="atmo"></div>
+          <nav class="sidebar">
+            <div class="s-rule"></div>
+            <div class="dots">
+              <div class="dot"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+              <div class="dot on"></div>
+            </div>
+            <div class="s-label">CascadiaJS 2026</div>
+          </nav>
+          <header class="top-bar">
+            <div class="bc">
+              <span>hil-agents</span><span class="bc-sep">/</span
+              ><span class="bc-cur">10-stripe-ui</span>
+            </div>
+            <div class="slide-n">Where It's Heading · <span>10 / 12</span></div>
+          </header>
+          <div
+            style="
+              position: absolute;
+              left: calc(var(--sw) + 80px);
+              top: calc(var(--th) + 56px);
+              right: 80px;
+              bottom: 56px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 80px;
+            "
+          >
+            <img
+              src="stripe-link.webp"
+              alt="Stripe Link agent auth — connect screen"
+              class="reveal"
+              style="
+                height: 820px;
+                width: auto;
+                object-fit: contain;
+                border-radius: 8px;
+                box-shadow: 0 0 60px rgba(0, 0, 0, 0.4);
+              "
+            />
+            <img
+              src="stripe-link-2.webp"
+              alt="Stripe Link agent auth — spend approval"
+              class="reveal"
+              style="
+                height: 820px;
+                width: auto;
+                object-fit: contain;
+                border-radius: 8px;
+                box-shadow: 0 0 60px rgba(0, 0, 0, 0.4);
+              "
+            />
+          </div>
+        </section>
+
+        <!-- ================================================================
+     SLIDE 11 · FRAMEWORK
      ================================================================ -->
         <section class="slide">
           <div class="atmo"></div>
@@ -1561,9 +1736,9 @@
           <header class="top-bar">
             <div class="bc">
               <span>hil-agents</span><span class="bc-sep">/</span
-              ><span class="bc-cur">09-framework</span>
+              ><span class="bc-cur">11-framework</span>
             </div>
-            <div class="slide-n">Framework · <span>09 / 10</span></div>
+            <div class="slide-n">Framework · <span>11 / 12</span></div>
           </header>
           <div class="fw-head">
             <div class="eyebrow reveal">The Framework</div>
@@ -1607,7 +1782,7 @@
         </section>
 
         <!-- ================================================================
-     SLIDE 10 · CLOSE
+     SLIDE 12 · CLOSE
      ================================================================ -->
         <section class="slide">
           <div class="atmo"></div>
@@ -1624,9 +1799,9 @@
           <header class="top-bar">
             <div class="bc">
               <span>hil-agents</span><span class="bc-sep">/</span
-              ><span class="bc-cur">10-close</span>
+              ><span class="bc-cur">12-close</span>
             </div>
-            <div class="slide-n">Thanks · <span>10 / 10</span></div>
+            <div class="slide-n">Thanks · <span>12 / 12</span></div>
           </header>
 
           <div
@@ -1649,16 +1824,6 @@
             >
               CascadiaJS 2026
             </div>
-            <div
-              style="
-                font-family: var(--sans);
-                font-size: 15px;
-                color: var(--mid);
-                margin-top: 4px;
-              "
-            >
-              Lightning Talk · 10 min
-            </div>
           </div>
 
           <div
@@ -1669,14 +1834,14 @@
               justify-content: center;
             "
           >
-            <div class="eyebrow reveal">Auth0</div>
+            <div class="eyebrow reveal">Agent Identity</div>
             <div class="h2 reveal" style="max-width: 960px">
-              Auth0 handles<br />the auth layer.
+              High Stakes<br />
+              External Triggers
             </div>
             <div class="bd reveal" style="margin-top: 20px; max-width: 720px">
-              So your agent can focus on<br /><strong
-                >what it's actually for.</strong
-              >
+              For when the stakes are <strong>too high</strong> for a chat
+              reply.
             </div>
             <div class="cl-links">
               <div class="cl-link reveal">
@@ -1691,23 +1856,53 @@
                 <div class="cl-tag">CIBA with Auth0</div>
                 <div class="cl-url">auth0.com/docs/authentication/ciba</div>
               </div>
+              <div class="cl-link reveal">
+                <div class="cl-tag">Talk Resources</div>
+                <div class="cl-url">
+                  github.com/mtliendo/trust-but-verify-michael-liendo
+                </div>
+              </div>
             </div>
           </div>
 
           <div
-            style="position: absolute; right: 80px; bottom: 80px; display: flex; align-items: center; gap: 24px;"
+            style="
+              position: absolute;
+              right: 80px;
+              bottom: 80px;
+              display: flex;
+              align-items: center;
+              gap: 24px;
+            "
             class="reveal"
           >
             <img
               src="me.jpg"
               alt="Focus Otter"
-              style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--teal); flex-shrink: 0;"
+              style="
+                width: 80px;
+                height: 80px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid var(--teal);
+                flex-shrink: 0;
+              "
             />
             <div class="spk">
               <div class="spk-name">Focus Otter</div>
               <div class="spk-role">Staff Developer Advocate</div>
               <div class="spk-co">Auth0</div>
-              <div style="font-family: var(--mono); font-size: 12px; color: var(--mid); margin-top: 6px; letter-spacing: 0.08em;">@focusotter</div>
+              <div
+                style="
+                  font-family: var(--mono);
+                  font-size: 12px;
+                  color: var(--mid);
+                  margin-top: 6px;
+                  letter-spacing: 0.08em;
+                "
+              >
+                @focusotter
+              </div>
             </div>
           </div>
         </section>
