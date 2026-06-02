@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Style B Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* === VIEWPORT BASE === */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #1C1C1C; }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: #1C1C1C; }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: block; visibility: hidden; opacity: 0; pointer-events: none; }
+.slide.active { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; } }
+
+/* === STYLE B: STUDIO — TYPE AS GRAPHIC MASS, AUTH0 TEAL === */
+:root {
+  --black: #1C1C1C;
+  --black-alt: #242422;
+  --teal: #00C8B0;
+  --white: #FFFFFF;
+  --dim: #333;
+}
+
+.s-studio { background: var(--black); }
+
+/* Metadata strip — top */
+.meta-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52px;
+  background: var(--black-alt);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+  border-bottom: 1px solid var(--dim);
+}
+.meta-left, .meta-right {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: #666;
+  text-transform: uppercase;
+}
+.meta-right { color: var(--teal); }
+
+/* Teal strip — full bleed horizontal */
+.teal-strip {
+  position: absolute;
+  top: 52px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--teal);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: expandX 0.5s cubic-bezier(0.22,1,0.36,1) 0.1s forwards;
+}
+@keyframes expandX { to { transform: scaleX(1); } }
+
+/* Main type block */
+.type-block {
+  position: absolute;
+  left: 60px;
+  top: 100px;
+  opacity: 0;
+  animation: appear 0.01s ease 0.3s forwards;
+}
+@keyframes appear { to { opacity: 1; } }
+
+.line-1 {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 900;
+  font-size: 220px;
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--teal);
+  display: block;
+  clip-path: inset(0 100% 0 0);
+  animation: revealRight 0.45s cubic-bezier(0.22,1,0.36,1) 0.3s forwards;
+}
+.line-2 {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 900;
+  font-size: 220px;
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--white);
+  display: block;
+  clip-path: inset(0 100% 0 0);
+  animation: revealRight 0.45s cubic-bezier(0.22,1,0.36,1) 0.42s forwards;
+}
+.line-3 {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 900;
+  font-size: 220px;
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--teal);
+  display: block;
+  clip-path: inset(0 100% 0 0);
+  animation: revealRight 0.45s cubic-bezier(0.22,1,0.36,1) 0.54s forwards;
+}
+@keyframes revealRight { to { clip-path: inset(0 0% 0 0); } }
+
+/* Subtitle — right column */
+.sub-col {
+  position: absolute;
+  right: 60px;
+  top: 120px;
+  width: 480px;
+  opacity: 0;
+  animation: fadeSlide 0.5s ease 0.75s forwards;
+}
+@keyframes fadeSlide { to { opacity: 1; } }
+
+.sub-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: #555;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.sub-text {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.45;
+  color: #aaa;
+}
+
+/* Speaker block */
+.speaker-block {
+  position: absolute;
+  right: 60px;
+  bottom: 60px;
+  text-align: right;
+  opacity: 0;
+  animation: fadeSlide 0.4s ease 0.9s forwards;
+}
+.speaker-name {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 900;
+  font-size: 28px;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.speaker-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  color: #666;
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+.speaker-company {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  color: var(--teal);
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+/* Bottom counter */
+.counter {
+  position: absolute;
+  left: 60px;
+  bottom: 60px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #444;
+  text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+  <div class="deck-stage" id="stage">
+    <div class="slide s-studio active">
+      <div class="meta-strip">
+        <div class="meta-left">CascadiaJS 2026 · Lightning Talk</div>
+        <div class="meta-right">HIL · Interrupt · Token Vault · CIBA</div>
+      </div>
+
+      <div class="teal-strip"></div>
+
+      <div class="type-block">
+        <span class="line-1">Trust,</span>
+        <span class="line-2">But</span>
+        <span class="line-3">Verify.</span>
+      </div>
+
+      <div class="sub-col">
+        <div class="sub-label">Talk Overview</div>
+        <div class="sub-text">Human-in-the-Loop for Agents That Actually Matter</div>
+      </div>
+
+      <div class="speaker-block">
+        <div class="speaker-name">Focus Otter</div>
+        <div class="speaker-title">Staff Developer Advocate</div>
+        <div class="speaker-company">Auth0</div>
+      </div>
+
+      <div class="counter">01 / 10</div>
+    </div>
+  </div>
+</div>
+<script>
+function scale() {
+  const s = document.getElementById('stage');
+  const sc = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  const ox = (window.innerWidth - 1920 * sc) / 2;
+  const oy = (window.innerHeight - 1080 * sc) / 2;
+  s.style.transform = `translate(${ox}px,${oy}px) scale(${sc})`;
+}
+scale(); window.addEventListener('resize', scale);
+</script>
+</body>
+</html>

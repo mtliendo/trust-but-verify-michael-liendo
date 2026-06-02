@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Style A Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* === VIEWPORT BASE === */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #111; }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: #111; }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: block; visibility: hidden; opacity: 0; pointer-events: none; background: #1a1a1a; }
+.slide.active { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; } }
+
+/* === STYLE A: BOLD SIGNAL — AUTH0 TEAL === */
+:root {
+  --bg: #1a1a1a;
+  --teal: #00C8B0;
+  --white: #ffffff;
+  --muted: #555;
+  --dim: #333;
+}
+
+.s-title { background: var(--bg); font-family: 'Archivo Black', sans-serif; }
+
+/* Subtle grid */
+.s-title::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,200,176,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,200,176,0.05) 1px, transparent 1px);
+  background-size: 120px 120px;
+  pointer-events: none;
+}
+
+/* Corner markers */
+.corner-mark {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  opacity: 0.3;
+}
+.corner-mark.tl { top: 40px; left: 40px; border-top: 2px solid var(--teal); border-left: 2px solid var(--teal); }
+.corner-mark.br { bottom: 40px; right: 40px; border-bottom: 2px solid var(--teal); border-right: 2px solid var(--teal); }
+
+/* Header row */
+.header-row {
+  position: absolute;
+  top: 55px;
+  left: 80px;
+  right: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.slide-index {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.nav-pills {
+  display: flex;
+  gap: 28px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.nav-pills span { color: var(--muted); }
+.nav-pills span.on { color: var(--teal); }
+
+/* Left vertical teal accent line */
+.v-line {
+  position: absolute;
+  left: 80px;
+  top: 140px;
+  width: 3px;
+  height: 0;
+  background: var(--teal);
+  animation: growLine 0.5s cubic-bezier(0.22,1,0.36,1) 0.15s forwards;
+}
+@keyframes growLine { to { height: 660px; } }
+
+/* Main title card */
+.card {
+  position: absolute;
+  left: 120px;
+  top: 160px;
+  width: 1050px;
+  opacity: 0;
+  transform: translateX(-24px);
+  animation: slideIn 0.55s cubic-bezier(0.22,1,0.36,1) 0.25s forwards;
+}
+@keyframes slideIn { to { opacity: 1; transform: translateX(0); } }
+
+.eyebrow {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 32px;
+}
+
+.main-title {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 144px;
+  line-height: 0.88;
+  color: var(--white);
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.main-title .accent { color: var(--teal); }
+
+.sub-bar {
+  width: 80px;
+  height: 3px;
+  background: var(--teal);
+  margin: 40px 0 28px 0;
+}
+
+.subtitle {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: #aaa;
+  line-height: 1.45;
+  max-width: 760px;
+}
+
+/* Author block — bottom right */
+.author {
+  position: absolute;
+  right: 80px;
+  bottom: 70px;
+  text-align: right;
+  opacity: 0;
+  animation: fadeUp 0.45s ease 0.65s forwards;
+}
+@keyframes fadeUp { to { opacity: 1; } }
+
+.author-name {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 26px;
+  color: var(--white);
+  letter-spacing: -0.01em;
+}
+.author-meta {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 6px;
+  letter-spacing: 0.05em;
+}
+.author-company {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  color: var(--teal);
+  margin-top: 4px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Teal accent block at bottom */
+.bottom-block {
+  position: absolute;
+  left: 80px;
+  bottom: 0;
+  width: 360px;
+  height: 4px;
+  background: var(--teal);
+  opacity: 0;
+  animation: fadeUp 0.4s ease 0.5s forwards;
+}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+  <div class="deck-stage" id="stage">
+    <div class="slide s-title active">
+      <div class="corner-mark tl"></div>
+      <div class="corner-mark br"></div>
+
+      <div class="header-row">
+        <div class="slide-index">CascadiaJS · 2026</div>
+        <div class="nav-pills">
+          <span class="on">Intro</span>
+          <span>Interrupt</span>
+          <span>Token Vault</span>
+          <span>CIBA</span>
+          <span>Stripe</span>
+        </div>
+      </div>
+
+      <div class="v-line"></div>
+
+      <div class="card">
+        <div class="eyebrow">Human-in-the-Loop · AI Agents · Auth0</div>
+        <div class="main-title">TRUST,<br><span class="accent">BUT</span><br>VERIFY.</div>
+        <div class="sub-bar"></div>
+        <div class="subtitle">Human-in-the-Loop for Agents<br>That Actually Matter</div>
+      </div>
+
+      <div class="author">
+        <div class="author-name">Focus Otter</div>
+        <div class="author-meta">Staff Developer Advocate</div>
+        <div class="author-company">Auth0</div>
+      </div>
+
+      <div class="bottom-block"></div>
+    </div>
+  </div>
+</div>
+<script>
+function scale() {
+  const s = document.getElementById('stage');
+  const sc = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  const ox = (window.innerWidth - 1920 * sc) / 2;
+  const oy = (window.innerHeight - 1080 * sc) / 2;
+  s.style.transform = `translate(${ox}px,${oy}px) scale(${sc})`;
+}
+scale(); window.addEventListener('resize', scale);
+</script>
+</body>
+</html>
